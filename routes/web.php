@@ -81,14 +81,16 @@ Route::prefix('admin')
 
 Route::prefix('tecnico')
     ->name('technician.')
-    ->middleware(['auth', 'role:technician'])
+    ->middleware(['auth', 'role:technician,admin'])
     ->group(function () {
 
     Route::get('/dashboard', [Technician\DashboardController::class, 'index'])->name('dashboard');
 
-    Route::resource('ordenes', Technician\ServiceOrderController::class)->only(['index', 'show']);
+    Route::resource('ordenes', Technician\ServiceOrderController::class)->only(['index']);
 
     Route::middleware('order.owner')->group(function () {
+
+        Route::get('ordenes/{order}', [Technician\ServiceOrderController::class, 'show'])->name('ordenes.show');
 
         Route::patch('ordenes/{order}/estado', [Technician\ServiceOrderController::class, 'updateStatus'])->name('ordenes.status');
 

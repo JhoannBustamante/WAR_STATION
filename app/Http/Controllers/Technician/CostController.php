@@ -11,6 +11,6 @@ class CostController extends Controller
     public function show(ServiceOrder $order): View
     {
         $order->load(['cost', 'orderParts', 'labor']);
-        return view('technician.orders.show', compact('order'));
+        return view('technician.orders.show', ['orden' => $order]);
     }
 }
