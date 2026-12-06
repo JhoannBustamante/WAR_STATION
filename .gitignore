@@ -7,16 +7,30 @@
 /.phpunit.result.cache
 
 # Caché y archivos generados por Laravel
-/storage/framework/cache/*
+/storage/framework/cache/data/*
 /storage/framework/sessions/*
 /storage/framework/views/*
 /storage/logs/*
 /bootstrap/cache/*
 
-# Carpetas internas del agente
+# Carpetas internas del agente y worktrees
 /.agents
 /.worktrees
 
-# Composer lock es opcional pero recomendable incluirlo
-# Si quieres reproducibilidad exacta, comenta la siguiente línea:
-# composer.lock
+# Kiro IDE
+/.kiro/settings
+/.kiro/hooks
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs y editores
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build assets
+/public/build
