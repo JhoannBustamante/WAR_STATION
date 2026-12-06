@@ -35,11 +35,11 @@ class ServiceOrderController extends Controller
         return view('technician.orders.show', compact('orden'));
     }
 
-    public function updateStatus(UpdateOrderStatusRequest $request, ServiceOrder $order, OrderStatusService $statusService): RedirectResponse
+    public function updateStatus(UpdateOrderStatusRequest $request, ServiceOrder $orden, OrderStatusService $statusService): RedirectResponse
     {
         try {
             $statusService->transition(
-                $order,
+                $orden,
                 $request->input('status'),
                 auth()->user(),
                 $request->input('notes')

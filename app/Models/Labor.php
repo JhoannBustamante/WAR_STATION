@@ -9,6 +9,8 @@ class Labor extends Model
 {
     use HasFactory;
 
+    protected $table = 'labor';
+
     protected $fillable = [
         'service_order_id',
         'description',

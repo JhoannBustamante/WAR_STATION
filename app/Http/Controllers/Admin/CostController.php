@@ -11,23 +11,23 @@ use Illuminate\View\View;
 
 class CostController extends Controller
 {
-    public function show(ServiceOrder $order): View
+    public function show(ServiceOrder $orden): View
     {
-        $order->load(['cost', 'orderParts', 'labor']);
-        return view('admin.orders.costs', compact('order'));
+        $orden->load(['cost', 'orderParts', 'labor']);
+        return view('admin.orders.costs', ['orden' => $orden]);
     }
 
-    public function update(StoreCostRequest $request, ServiceOrder $order, CostCalculatorService $costService): RedirectResponse
+    public function update(StoreCostRequest $request, ServiceOrder $orden, CostCalculatorService $costService): RedirectResponse
     {
-        $order->cost()->updateOrCreate(
-            ['service_order_id' => $order->id],
+        $orden->cost()->updateOrCreate(
+            ['service_order_id' => $orden->id],
             [
                 'other_costs'        => $request->input('other_costs'),
                 'other_costs_detail' => $request->input('other_costs_detail'),
             ]
         );
 
-        $costService->recalculate($order->fresh());
+        $costService->recalculate($orden->fresh());
 
         return back()->with('success', 'Costos actualizados correctamente.');
     }

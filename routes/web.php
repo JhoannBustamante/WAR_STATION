@@ -45,24 +45,29 @@ Route::prefix('admin')
 
     Route::resource('equipos', Admin\EquipmentController::class);
 
-    Route::resource('ordenes', Admin\ServiceOrderController::class);
-    Route::patch('ordenes/{order}/asignar', [Admin\ServiceOrderController::class, 'assign'])->name('ordenes.assign');
-    Route::patch('ordenes/{order}/estado',  [Admin\ServiceOrderController::class, 'updateStatus'])->name('ordenes.status');
+    Route::resource('ordenes', Admin\ServiceOrderController::class)
+        ->parameters(['ordenes' => 'orden']);
+    Route::patch('ordenes/{orden}/asignar', [Admin\ServiceOrderController::class, 'assign'])->name('ordenes.assign');
+    Route::patch('ordenes/{orden}/estado',  [Admin\ServiceOrderController::class, 'updateStatus'])->name('ordenes.status');
 
     Route::resource('ordenes.diagnostico', Admin\DiagnosticController::class)
-        ->shallow()->only(['create', 'store', 'show', 'edit', 'update']);
+        ->shallow()->only(['create', 'store', 'show', 'edit', 'update'])
+        ->parameters(['ordenes' => 'orden']);
 
     Route::resource('ordenes.reparacion', Admin\RepairController::class)
-        ->shallow()->only(['create', 'store', 'show', 'edit', 'update']);
+        ->shallow()->only(['create', 'store', 'show', 'edit', 'update'])
+        ->parameters(['ordenes' => 'orden']);
 
     Route::resource('ordenes.repuestos', Admin\PartController::class)
-        ->shallow()->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
+        ->shallow()->only(['index', 'create', 'store', 'edit', 'update', 'destroy'])
+        ->parameters(['ordenes' => 'orden']);
 
     Route::resource('ordenes.manoobra', Admin\LaborController::class)
-        ->shallow()->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
+        ->shallow()->only(['index', 'create', 'store', 'edit', 'update', 'destroy'])
+        ->parameters(['ordenes' => 'orden']);
 
-    Route::get('ordenes/{order}/costos',   [Admin\CostController::class, 'show'])->name('ordenes.costos.show');
-    Route::patch('ordenes/{order}/costos', [Admin\CostController::class, 'update'])->name('ordenes.costos.update');
+    Route::get('ordenes/{orden}/costos',   [Admin\CostController::class, 'show'])->name('ordenes.costos.show');
+    Route::patch('ordenes/{orden}/costos', [Admin\CostController::class, 'update'])->name('ordenes.costos.update');
 
     Route::resource('catalogo-repuestos', Admin\PartCatalogController::class);
 
@@ -90,23 +95,27 @@ Route::prefix('tecnico')
 
     Route::middleware('order.owner')->group(function () {
 
-        Route::get('ordenes/{order}', [Technician\ServiceOrderController::class, 'show'])->name('ordenes.show');
+        Route::get('ordenes/{orden}', [Technician\ServiceOrderController::class, 'show'])->name('ordenes.show');
 
-        Route::patch('ordenes/{order}/estado', [Technician\ServiceOrderController::class, 'updateStatus'])->name('ordenes.status');
+        Route::patch('ordenes/{orden}/estado', [Technician\ServiceOrderController::class, 'updateStatus'])->name('ordenes.status');
 
         Route::resource('ordenes.diagnostico', Technician\DiagnosticController::class)
-            ->shallow()->only(['create', 'store', 'show', 'edit', 'update']);
+            ->shallow()->only(['create', 'store', 'show', 'edit', 'update'])
+            ->parameters(['ordenes' => 'orden']);
 
         Route::resource('ordenes.reparacion', Technician\RepairController::class)
-            ->shallow()->only(['create', 'store', 'show', 'edit', 'update']);
+            ->shallow()->only(['create', 'store', 'show', 'edit', 'update'])
+            ->parameters(['ordenes' => 'orden']);
 
         Route::resource('ordenes.repuestos', Technician\PartController::class)
-            ->shallow()->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
+            ->shallow()->only(['index', 'create', 'store', 'edit', 'update', 'destroy'])
+            ->parameters(['ordenes' => 'orden']);
 
         Route::resource('ordenes.manoobra', Technician\LaborController::class)
-            ->shallow()->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
+            ->shallow()->only(['index', 'create', 'store', 'edit', 'update', 'destroy'])
+            ->parameters(['ordenes' => 'orden']);
 
-        Route::get('ordenes/{order}/costos', [Technician\CostController::class, 'show'])->name('ordenes.costos.show');
+        Route::get('ordenes/{orden}/costos', [Technician\CostController::class, 'show'])->name('ordenes.costos.show');
     });
 });
 

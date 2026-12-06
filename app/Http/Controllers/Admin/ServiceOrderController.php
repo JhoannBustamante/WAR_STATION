@@ -99,7 +99,7 @@ class ServiceOrderController extends Controller
             ->with('success', 'Orden eliminada correctamente.');
     }
 
-    public function assign(Request $request, ServiceOrder $order): RedirectResponse
+    public function assign(Request $request, ServiceOrder $orden): RedirectResponse
     {
         $request->validate([
             'technician_id' => 'required|exists:users,id',
@@ -111,16 +111,16 @@ class ServiceOrderController extends Controller
             return back()->with('error', 'El usuario seleccionado no es un técnico.');
         }
 
-        $order->update(['technician_id' => $tech->id]);
+        $orden->update(['technician_id' => $tech->id]);
 
         return back()->with('success', 'Técnico asignado correctamente.');
     }
 
-    public function updateStatus(UpdateOrderStatusRequest $request, ServiceOrder $order, OrderStatusService $statusService): RedirectResponse
+    public function updateStatus(UpdateOrderStatusRequest $request, ServiceOrder $orden, OrderStatusService $statusService): RedirectResponse
     {
         try {
             $statusService->transition(
-                $order,
+                $orden,
                 $request->input('status'),
                 auth()->user(),
                 $request->input('notes')

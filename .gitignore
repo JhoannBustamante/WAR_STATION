@@ -5,3 +5,18 @@
 /public/hot
 /public/storage
 /.phpunit.result.cache
+
+# Caché y archivos generados por Laravel
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/logs/*
+/bootstrap/cache/*
+
+# Carpetas internas del agente
+/.agents
+/.worktrees
+
+# Composer lock es opcional pero recomendable incluirlo
+# Si quieres reproducibilidad exacta, comenta la siguiente línea:
+# composer.lock

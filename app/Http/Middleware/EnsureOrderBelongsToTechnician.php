@@ -20,6 +20,11 @@ class EnsureOrderBelongsToTechnician
         // in non-shallow URLs (e.g. tecnico/ordenes/{orden}/diagnostico/create).
         $order = $request->route('order') ?? $request->route('orden');
 
+        // If it came as a raw string/int (not yet model-bound), load it.
+        if ($order && !($order instanceof \App\Models\ServiceOrder)) {
+            $order = \App\Models\ServiceOrder::find($order);
+        }
+
         // On shallow URLs (e.g. tecnico/diagnostico/{diagnostico}) the parent
         // order parameter is absent. Resolve it from the bound sub-resource model.
         if (!$order) {
